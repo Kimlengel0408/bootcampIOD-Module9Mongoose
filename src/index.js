@@ -1,9 +1,19 @@
+require("dotenv").config();
 const express = require("express");
 const app = express();
-require("dotenv").config();
+require("./dbConnection");
+let userRoutes = require("./routes/userRoutes");
+
+let postRoutes = require("./routes/postRoutes");
+
 
 // parse requests of content-type - application/json
 app.use(express.json());
+
+app.use("/api/users", userRoutes);
+
+app.use("/api/posts", postRoutes);
+
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to my MongoDBapplication." });
 });
